@@ -13,3 +13,11 @@ const navItems = [
     { id: "words", label: "Words", icon: MessageSquare, path: "/blog" },
     { id: "contact", label: "Contact", icon: Mail, path: "/#contact" },
 ];
+
+export default function WorkPage() {
+  return (
+    <div className="p-24 text-white">
+      <h1 className="text-4xl font-serif">Work Page</h1>
+    </div>
+  );
+}

@@ -1,7 +1,7 @@
-import Hero from "@/components/home-sections/Hero";
-import StorySection from "@/components/home-sections/StorySection";
-import SectionPreview from "@/components/home-sections/SectionPreview";
-import ContactSection from "@/components/home-sections/ContactSection";
+import Hero from "./_components/Hero";
+import StorySection from "./_components/StorySection";
+import SectionPreview from "./_components/SectionPreview";
+import ContactSection from "./_components/ContactSection";
 
 export default function HomePage() {
   return (

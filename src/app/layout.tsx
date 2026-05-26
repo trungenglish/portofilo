@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     description: "Minh Trung - Fullstack Developer",
     type: "website",
   },
+  icons: {
+    icon: "/favicon.png",
+  },
   // twitter: {
   //   card: "summary",
   //   site: "@Lovable",
