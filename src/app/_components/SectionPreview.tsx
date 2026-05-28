@@ -11,12 +11,13 @@ interface SectionPreviewProps {
 export default function SectionPreview({ id, num, title, linkTo }: SectionPreviewProps) {
   return (
     <section id={id} className="py-32 px-6 lg:px-24 max-w-7xl mx-auto border-t border-white/10">
-      <div className="flex items-center justify-center gap-6 mb-12">
-        <div className="w-12 h-px bg-white/10" />
-        <span className="text-[11px] font-mono tracking-[0.4em] text-primary uppercase">
-          {id} · Chapter {num}
-        </span>
-        <div className="w-12 h-px bg-white/10" />
+      <div className="flex justify-center mb-12">
+        <div className="inline-flex items-center gap-3">
+          <div className="w-8 h-px bg-primary" />
+          <span className="text-[10px] md:text-[11px] font-mono tracking-[0.4em] text-primary uppercase">
+            CHAPTER · {num} / {id}
+          </span>
+        </div>
       </div>
       <h2 className="font-serif text-5xl md:text-7xl text-center max-w-3xl mx-auto leading-tight mb-8 text-white">
         {title}

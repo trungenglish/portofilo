@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { Home, Box, User, Briefcase, Code2, MessageSquare, Mail } from "lucide-react";
 
@@ -8,17 +8,25 @@ const navItems = [
   { id: "intro", label: "Intro", icon: Home, path: "/#intro" },
   { id: "studio", label: "Studio", icon: Box, path: "/#studio" },
   { id: "story", label: "Story", icon: User, path: "/#story" },
-  { id: "work", label: "Work", icon: Briefcase, path: "/work" },
+  { id: "project", label: "Project", icon: Briefcase, path: "/project" },
   { id: "craft", label: "Craft", icon: Code2, path: "/craft" },
-  { id: "words", label: "Words", icon: MessageSquare, path: "/blog" },
+  { id: "blogs", label: "Blogs", icon: MessageSquare, path: "/blog" },
   { id: "contact", label: "Contact", icon: Mail, path: "/#contact" },
 ];
 
 export default function FloatingNav() {
   const [active, setActive] = useState("intro");
+  const [coords, setCoords] = useState<{ left: number; width: number } | null>(null);
+  const itemRefs = useRef<{ [key: string]: HTMLAnchorElement | null }>({});
 
+  const isManualScrollRef = useRef(false);
+  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Handle page scrolling and tracking active section
   useEffect(() => {
     const onScroll = () => {
+      if (isManualScrollRef.current) return;
+
       let current = "intro";
       const currentHomeSections = ["intro", "studio", "story", "contact"];
 
@@ -28,30 +36,101 @@ export default function FloatingNav() {
       }
       setActive(current);
     };
+
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Update background pill position when active element or window layout changes
+  useEffect(() => {
+    const updateCoords = () => {
+      const activeEl = itemRefs.current[active];
+      if (activeEl) {
+        setCoords({
+          left: activeEl.offsetLeft,
+          width: activeEl.offsetWidth,
+        });
+      }
+    };
+
+    // Run immediately and wait for fonts/rendering if needed
+    updateCoords();
+
+    // Add small delay to ensure rendering and layout are settled
+    const timeout = setTimeout(updateCoords, 50);
+
+    window.addEventListener("resize", updateCoords);
+    return () => {
+      window.removeEventListener("resize", updateCoords);
+      clearTimeout(timeout);
+    };
+  }, [active]);
+
+  // Clean up manual scroll timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+    };
+  }, []);
+
+  const activeItem = navItems.find((item) => item.id === active) || navItems[0];
+
   return (
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
-      <div className="flex items-center gap-1 p-1.5 rounded-full border border-white/10 bg-black/60 backdrop-blur-xl shadow-2xl">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-mono tracking-widest text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-primary animate-pulse" />
-          T · A
+      <div className="flex items-center gap-1 p-1.5 rounded-full border border-white/10 bg-black/60 backdrop-blur-xl shadow-2xl relative">
+        <div className="relative z-10 flex items-center gap-2 px-3 py-1.5 text-[10px] font-mono font-bold tracking-[0.15em] text-white border-r border-white/10 uppercase mr-1 pr-3 leading-none">
+          <span className="size-1.5 rounded-full bg-primary animate-pulse shrink-0" />
+          <span className="relative top-[0.5px]">{activeItem.label}</span>
         </div>
+
+        {/* Sliding pill indicator */}
+        {coords && (
+          <div
+            className="absolute top-1.5 bottom-1.5 bg-primary rounded-full transition-all duration-300 ease-out shadow-lg shadow-primary/30 pointer-events-none"
+            style={{
+              left: `${coords.left}px`,
+              width: `${coords.width}px`,
+            }}
+          />
+        )}
+
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = active === item.id;
           return (
             <Link
               key={item.id}
+              ref={(el) => {
+                itemRefs.current[item.id] = el;
+              }}
               href={item.path}
-              className={`flex items-center gap-2 px-3 md:px-4 py-2 rounded-full text-xs font-medium transition-all ${
-                isActive
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
+              onClick={(e) => {
+                if (item.path.startsWith("/#")) {
+                  const id = item.path.substring(2);
+                  const el = document.getElementById(id);
+                  if (el) {
+                    e.preventDefault();
+
+                    isManualScrollRef.current = true;
+                    setActive(id);
+
+                    el.scrollIntoView({ behavior: "smooth" });
+                    window.history.pushState(null, "", item.path);
+
+                    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+                    scrollTimeoutRef.current = setTimeout(() => {
+                      isManualScrollRef.current = false;
+                    }, 800);
+                  }
+                }
+              }}
+              className={`relative z-10 flex items-center gap-2 rounded-full text-xs font-medium transition-all justify-center
+                size-8 md:size-auto md:px-4 md:py-2 ${
+                  isActive
+                    ? "text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
             >
               <Icon className="size-3.5" />
               <span className="hidden md:inline">{item.label}</span>

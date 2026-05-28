@@ -6,7 +6,12 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-40 px-6 lg:px-24 max-w-7xl mx-auto border-t border-white/10">
       <div className="text-center mb-16">
-        <span className="text-[11px] font-mono tracking-[0.4em] text-primary uppercase">Let's build</span>
+        <div className="inline-flex items-center gap-3 mb-6">
+          <div className="w-8 h-px bg-primary" />
+          <span className="text-[10px] md:text-[11px] font-mono tracking-[0.4em] text-primary uppercase">
+            CHAPTER · 06 / CONTACT
+          </span>
+        </div>
         <h2 className="font-serif text-6xl md:text-8xl mt-6 mb-4 leading-none text-white">
           Make something <span className="italic text-primary">inevitable.</span>
         </h2>
@@ -16,7 +21,7 @@ export default function ContactSection() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-5">
           {[
             { Icon: Mail, label: "Email", value: "nhmt1407@gmail.com" },
-            { Icon: Phone, label: "Phone", value: "+84 90 000 0000" },
+            { Icon: Phone, label: "Phone", value: "+84 76 724 9907" },
           ].map(({ Icon, label, value }) => (
             <div key={label} className="group p-7 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-xl hover:border-primary/40 hover:bg-primary/[0.04] transition-all">
               <div className="size-12 rounded-2xl bg-primary/15 ring-1 ring-primary/30 flex items-center justify-center mb-5 group-hover:shadow-[0_0_24px_rgba(15,82,186,0.6)] transition-all">
