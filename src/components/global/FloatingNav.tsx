@@ -81,7 +81,8 @@ export default function FloatingNav() {
       <div className="flex items-center gap-1 p-1.5 rounded-full border border-white/10 bg-black/60 backdrop-blur-xl shadow-2xl relative">
         <div className="relative z-10 flex items-center gap-2 px-3 py-1.5 text-[10px] font-mono font-bold tracking-[0.15em] text-white border-r border-white/10 uppercase mr-1 pr-3 leading-none">
           <span className="size-1.5 rounded-full bg-primary animate-pulse shrink-0" />
-          <span className="relative top-[0.5px]">{activeItem.label}</span>
+          <span className="relative top-[0.5px] md:hidden">{activeItem.label}</span>
+          <span className="relative top-[0.5px] hidden md:inline">T · N</span>
         </div>
 
         {/* Sliding pill indicator */}
