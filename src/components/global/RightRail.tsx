@@ -1,24 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useScrollVisibility } from "@/hooks/useScrollVisibility";
 
 export default function RightRail() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const isVisible = useScrollVisibility(300);
 
   return (
     <aside

@@ -1,26 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons"
 import { FileText } from "lucide-react";
+import { useScrollVisibility } from "@/hooks/useScrollVisibility";
 
 export default function LeftRail() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const isVisible = useScrollVisibility(300);
 
   const links = [
     { Icon: GitHubLogoIcon, href: "https://github.com/trungenglish" },
