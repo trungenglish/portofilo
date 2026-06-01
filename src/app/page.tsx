@@ -1,7 +1,7 @@
-import Hero from "./_components/Hero";
-import StorySection from "./_components/StorySection";
-import SectionPreview from "./_components/SectionPreview";
-import ContactSection from "./_components/ContactSection";
+import Hero from "./_components/home/Hero";
+import StorySection from "./_components/home/StorySection";
+import SectionPreview from "./_components/home/SectionPreview";
+import ContactSection from "./_components/home/ContactSection";
 
 export default function HomePage() {
   return (
@@ -31,12 +31,12 @@ export default function HomePage() {
           title={<>Selected <span className="italic text-primary">work.</span></>} 
           linkTo="/work" 
         /> */}
-        <SectionPreview
+        {/* <SectionPreview
           id="craft"
           num="04"
-          title={<>The <span className="italic text-primary">craft.</span></>}
+          title={<>Tools <span className="font-sans font-light text-slate-400">of the trade.</span></>}
           linkTo="/craft"
-        />
+        /> */}
         {/* <SectionPreview
           id="words"
           num="05"

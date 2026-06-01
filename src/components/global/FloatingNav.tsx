@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, Box, User, Briefcase, Code2, MessageSquare, Mail } from "lucide-react";
 
 const navItems = [
@@ -15,6 +16,7 @@ const navItems = [
 ];
 
 export default function FloatingNav() {
+  const pathname = usePathname();
   const [active, setActive] = useState("intro");
   const [coords, setCoords] = useState<{ left: number; width: number } | null>(null);
   const itemRefs = useRef<{ [key: string]: HTMLAnchorElement | null }>({});
@@ -22,8 +24,32 @@ export default function FloatingNav() {
   const isManualScrollRef = useRef(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Handle page scrolling and tracking active section
+  // Sync active nav item with route changes
   useEffect(() => {
+    if (pathname === "/craft") {
+      setActive("craft");
+    } else if (pathname.startsWith("/project") || pathname.startsWith("/work")) {
+      setActive("project");
+    } else if (pathname.startsWith("/blog")) {
+      setActive("blogs");
+    } else if (pathname === "/") {
+      const hash = window.location.hash;
+      if (hash) {
+        const sectionId = hash.replace("#", "");
+        const validHomeSections = ["intro", "studio", "story", "contact"];
+        if (validHomeSections.includes(sectionId)) {
+          setActive(sectionId);
+          return;
+        }
+      }
+      setActive("intro");
+    }
+  }, [pathname]);
+
+  // Handle page scrolling and tracking active section (only on the homepage)
+  useEffect(() => {
+    if (pathname !== "/") return;
+
     const onScroll = () => {
       if (isManualScrollRef.current) return;
 
@@ -40,7 +66,7 @@ export default function FloatingNav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   // Update background pill position when active element or window layout changes
   useEffect(() => {
@@ -123,6 +149,15 @@ export default function FloatingNav() {
                     scrollTimeoutRef.current = setTimeout(() => {
                       isManualScrollRef.current = false;
                     }, 800);
+                  } else {
+                    // Element does not exist yet (navigating from a sub-page to the home page)
+                    isManualScrollRef.current = true;
+                    setActive(id);
+
+                    if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+                    scrollTimeoutRef.current = setTimeout(() => {
+                      isManualScrollRef.current = false;
+                    }, 1000); // Lock scroll checking for 1s to allow page change and scroll alignment
                   }
                 }
               }}

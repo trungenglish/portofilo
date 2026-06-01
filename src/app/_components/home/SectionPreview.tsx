@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Code2 } from "lucide-react";
+import ToolsOfTheTrade from "../craft/ToolsOfTheTrade";
 
 interface SectionPreviewProps {
   id: string;
@@ -30,19 +31,23 @@ export default function SectionPreview({ id, num, title, linkTo }: SectionPrevie
         </Link>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        {[1, 2].map((i) => (
-          <div key={i} className="group p-8 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-xl hover:bg-primary/[0.06] hover:border-primary/40 transition-all">
-            <div className="size-10 rounded-xl bg-primary/15 ring-1 ring-primary/30 flex items-center justify-center mb-6">
-              <Code2 className="size-4 text-primary" />
+      {id === "craft" ? (
+        <ToolsOfTheTrade />
+      ) : (
+        <div className="grid md:grid-cols-2 gap-6">
+          {[1, 2].map((i) => (
+            <div key={i} className="group p-8 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-xl hover:bg-primary/[0.06] hover:border-primary/40 transition-all">
+              <div className="size-10 rounded-xl bg-primary/15 ring-1 ring-primary/30 flex items-center justify-center mb-6">
+                <Code2 className="size-4 text-primary" />
+              </div>
+              <h3 className="text-xl font-medium mb-3 text-white">Featured Example {i}</h3>
+              <p className="text-muted-foreground text-pretty text-sm">
+                Architecture designed for velocity, balancing sophisticated motion with structural integrity.
+              </p>
             </div>
-            <h3 className="text-xl font-medium mb-3 text-white">Featured Example {i}</h3>
-            <p className="text-muted-foreground text-pretty text-sm">
-              Architecture designed for velocity, balancing sophisticated motion with structural integrity.
-            </p>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
