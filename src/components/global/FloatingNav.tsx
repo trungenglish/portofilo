@@ -6,7 +6,7 @@ import { Home, Box, User, Briefcase, Code2, MessageSquare, Mail } from "lucide-r
 
 const navItems = [
   { id: "intro", label: "Intro", icon: Home, path: "/#intro" },
-  { id: "studio", label: "Studio", icon: Box, path: "/#studio" },
+  // { id: "studio", label: "Studio", icon: Box, path: "/#studio" },
   { id: "story", label: "Story", icon: User, path: "/#story" },
   { id: "project", label: "Project", icon: Briefcase, path: "/project" },
   { id: "craft", label: "Craft", icon: Code2, path: "/craft" },
@@ -127,10 +127,9 @@ export default function FloatingNav() {
                 }
               }}
               className={`relative z-10 flex items-center gap-2 rounded-full text-xs font-medium transition-all justify-center
-                size-8 md:size-auto md:px-4 md:py-2 ${
-                  isActive
-                    ? "text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+                size-8 md:size-auto md:px-4 md:py-2 ${isActive
+                  ? "text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
                 }`}
             >
               <Icon className="size-3.5" />

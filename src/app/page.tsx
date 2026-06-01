@@ -25,24 +25,24 @@ export default function HomePage() {
 
         <StorySection />
 
-        <SectionPreview 
+        {/* <SectionPreview 
           id="work" 
           num="03" 
           title={<>Selected <span className="italic text-primary">work.</span></>} 
           linkTo="/work" 
+        /> */}
+        <SectionPreview
+          id="craft"
+          num="04"
+          title={<>The <span className="italic text-primary">craft.</span></>}
+          linkTo="/craft"
         />
-        <SectionPreview 
-          id="craft" 
-          num="04" 
-          title={<>The <span className="italic text-primary">craft.</span></>} 
-          linkTo="/craft" 
-        />
-        <SectionPreview 
-          id="words" 
-          num="05" 
-          title={<>Field <span className="italic text-primary">notes.</span></>} 
-          linkTo="/blog" 
-        />
+        {/* <SectionPreview
+          id="words"
+          num="05"
+          title={<>Field <span className="italic text-primary">notes.</span></>}
+          linkTo="/blog"
+        /> */}
 
         <ContactSection />
 
