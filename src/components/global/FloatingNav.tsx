@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Box, User, Briefcase, Code2, MessageSquare, Mail } from "lucide-react";
+import { Home, User, Briefcase, Code2, MessageSquare, Mail } from "lucide-react";
 
 const navItems = [
   { id: "intro", label: "Intro", icon: Home, path: "/#intro" },
@@ -50,21 +50,24 @@ export default function FloatingNav() {
   useEffect(() => {
     if (pathname !== "/") return;
 
+    // Only these sections exist on the homepage as DOM elements
+    const homeSections = ["intro", "story", "contact"];
+
     const onScroll = () => {
       if (isManualScrollRef.current) return;
 
       let current = "intro";
-      const currentHomeSections = ["intro", "studio", "story", "contact"];
-
-      for (const id of currentHomeSections) {
+      for (const id of homeSections) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 120) current = id;
+        if (el && el.getBoundingClientRect().top <= 150) {
+          current = id;
+        }
       }
       setActive(current);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    onScroll(); // Run immediately to set correct initial state
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
