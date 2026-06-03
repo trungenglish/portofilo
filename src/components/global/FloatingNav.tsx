@@ -9,10 +9,10 @@ const navItems = [
   { id: "intro", label: "Intro", icon: Home, path: "/#intro" },
   // { id: "studio", label: "Studio", icon: Box, path: "/#studio" },
   { id: "story", label: "Story", icon: User, path: "/#story" },
-  { id: "project", label: "Project", icon: Briefcase, path: "/project" },
-  { id: "craft", label: "Craft", icon: Code2, path: "/craft" },
-  { id: "blogs", label: "Blogs", icon: MessageSquare, path: "/blog" },
   { id: "contact", label: "Contact", icon: Mail, path: "/#contact" },
+  { id: "craft", label: "Craft", icon: Code2, path: "/craft" },
+  { id: "project", label: "Project", icon: Briefcase, path: "/project" },
+  { id: "blogs", label: "Blogs", icon: MessageSquare, path: "/blog" },
 ];
 
 export default function FloatingNav() {
