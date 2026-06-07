@@ -10,7 +10,6 @@ import {
   SiNestjs,
   SiPostgresql,
   SiPrisma,
-  SiAlembic,
 } from "react-icons/si";
 import {
   ArrowRight,
