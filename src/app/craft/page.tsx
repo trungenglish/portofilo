@@ -4,7 +4,7 @@ import ToolsOfTheTrade from "../_components/craft/ToolsOfTheTrade";
 
 export default function CraftPage() {
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white overflow-x-hidden">
+    <div className="relative min-h-screen text-white overflow-x-hidden">
       {/* Hiệu ứng Grid nền */}
       <div
         className="pointer-events-none fixed inset-0 opacity-[0.02]"

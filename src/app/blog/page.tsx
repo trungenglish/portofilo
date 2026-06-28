@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 export default function BlogPage() {
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white overflow-x-hidden flex items-center justify-center">
+    <div className="relative min-h-screen text-white overflow-x-hidden flex items-center justify-center">
       {/* Hiệu ứng Grid nền */}
       <div
         className="pointer-events-none fixed inset-0 opacity-[0.02]"

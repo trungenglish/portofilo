@@ -9,7 +9,7 @@ export default function ContactSection() {
         <div className="inline-flex items-center gap-3 mb-6">
           <div className="w-8 h-px bg-primary" />
           <span className="text-[10px] md:text-[11px] font-mono tracking-[0.4em] text-primary uppercase">
-            CHAPTER · 06 / CONTACT
+            CHAPTER · 03 / CONTACT
           </span>
         </div>
         <h2 className="font-serif text-6xl md:text-8xl mt-6 mb-4 leading-none text-white">

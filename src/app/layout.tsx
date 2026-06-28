@@ -5,6 +5,8 @@ import Providers from "./providers";
 import FloatingNav from "@/components/global/FloatingNav";
 import LeftRail from "@/components/global/LeftRail";
 import RightRail from "@/components/global/RightRail";
+import FloatingLines from "./_components/backgrounds/FloatingLines";
+import ScrollProgress from "@/components/global/ScrollProgress";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,6 +52,17 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${cormorant.variable} ${jetbrains.variable}`}>
       <body>
         <Providers>
+          <ScrollProgress />
+          <FloatingLines
+            linesGradient={['#00112c', '#0f172a', '#050505']}
+            bendStrength={-2}
+            topWavePosition={{ x: 0, y: 0, rotate: 0 }}
+            middleWavePosition={{ x: 0, y: 0, rotate: 0 }}
+            bottomWavePosition={{ x: 0, y: 0, rotate: 0 }}
+            interactive={true}
+            parallax={true}
+          />
+
           <FloatingNav />
           <LeftRail />
           <RightRail />
