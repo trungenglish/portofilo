@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, Activity, Code, Layers } from "lucide-react";
-import { projectsData, Project } from "@/data/works";
+import { experiencesData as projectsData, Project } from "@/data/experiences";
 
 export default function StorySection() {
   const [activeYear, setActiveYear] = useState<number>(2026);

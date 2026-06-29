@@ -5,7 +5,7 @@ import Providers from "./providers";
 import FloatingNav from "@/components/global/FloatingNav";
 import LeftRail from "@/components/global/LeftRail";
 import RightRail from "@/components/global/RightRail";
-import FloatingLines from "./_components/backgrounds/FloatingLines";
+import FloatingLines from "../components/backgrounds/FloatingLines";
 import ScrollProgress from "@/components/global/ScrollProgress";
 
 const inter = Inter({
