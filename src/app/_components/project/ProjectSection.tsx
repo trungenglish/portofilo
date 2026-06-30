@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Project } from "@/data/projects";
 import ArchModal, { TAG_ICONS } from "./ArchModal";
@@ -11,10 +11,10 @@ interface ProjectSectionProps {
   project: Project;
   index: number;
   reversed: boolean;
+  onShowCaseStudy: (project: Project) => void;
 }
 
-export default function ProjectSection({ project, index, reversed }: ProjectSectionProps) {
-  const [showModal, setShowModal] = useState(false);
+export default function ProjectSection({ project, index, reversed, onShowCaseStudy }: ProjectSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -44,7 +44,7 @@ export default function ProjectSection({ project, index, reversed }: ProjectSect
 
       {/* Bulleted Description in Work Sans */}
       {project.description.includes("\n") ? (
-        <ul className="space-y-3.5 mb-8 text-sm text-slate-400 font-sans tracking-wide leading-relaxed">
+        <ul className="space-y-3.5 mb-8 text-sm text-slate-200 font-sans tracking-wide leading-relaxed">
           {project.description.split("\n").filter(Boolean).map((bullet, bulletIdx) => (
             <li key={bulletIdx} className="flex items-start gap-3">
               <span className="text-[4px] mt-2.5 shrink-0 block w-1 h-1 rounded-full bg-primary/80" />
@@ -53,14 +53,14 @@ export default function ProjectSection({ project, index, reversed }: ProjectSect
           ))}
         </ul>
       ) : (
-        <p className="text-sm md:text-base text-slate-400 font-sans tracking-wide leading-relaxed mb-8">
+        <p className="text-sm md:text-base text-slate-200 font-sans tracking-wide leading-relaxed mb-8">
           {project.description}
         </p>
       )}
 
       {/* Flat Editorial Tech List */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 select-none text-xs text-slate-500 font-sans tracking-wide">
-        <span className="text-[10px] font-mono tracking-[0.15em] text-slate-650 uppercase">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 select-none text-xs text-slate-350 font-sans tracking-wide">
+        <span className="text-[10px] font-mono tracking-[0.15em] text-slate-450 uppercase">
           Stack:
         </span>
         {project.tags.map((tag, tIdx) => {
@@ -68,8 +68,8 @@ export default function ProjectSection({ project, index, reversed }: ProjectSect
           const Icon = mapped?.icon;
           return (
             <span key={tag} className="flex items-center gap-3">
-              {tIdx > 0 && <span className="text-slate-800">·</span>}
-              <span className="inline-flex items-center gap-1.5 hover:text-white transition-colors duration-300">
+              {tIdx > 0 && <span className="text-slate-600">·</span>}
+              <span className="inline-flex items-center gap-1.5 hover:text-white transition-colors duration-300 text-slate-300">
                 {Icon && <Icon className="size-3.5" style={{ color: mapped.color }} />}
                 <span>{tag}</span>
               </span>
@@ -82,8 +82,8 @@ export default function ProjectSection({ project, index, reversed }: ProjectSect
       <div className="flex flex-wrap items-center gap-4">
         {project.architecture && (
           <button
-            onClick={() => setShowModal(true)}
-            className="group inline-flex items-center gap-3 px-5 py-2.5 rounded-lg bg-[#111111] border border-white/5 hover:border-primary/45 text-white text-xs font-mono uppercase tracking-widest hover:bg-primary/5 transition-all duration-300 w-fit cursor-pointer"
+            onClick={() => onShowCaseStudy(project)}
+            className="group inline-flex items-center gap-3 px-6 py-3 rounded-lg bg-white hover:bg-neutral-200 text-black text-xs font-mono uppercase tracking-widest font-semibold transition-all duration-300 w-fit cursor-pointer shadow-sm hover:shadow-md"
           >
             Case Study
             <ArrowRight className="size-3.5 stroke-[1.25] group-hover:translate-x-1 transition-transform duration-300" />
@@ -95,23 +95,13 @@ export default function ProjectSection({ project, index, reversed }: ProjectSect
             href={project.embedUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono uppercase tracking-widest text-slate-400 hover:text-primary transition-all duration-300 w-fit"
+            className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-white/15 bg-white/[0.02] hover:bg-white/[0.08] hover:border-white/30 text-white text-xs font-mono uppercase tracking-widest transition-all duration-300 w-fit"
           >
             Visit Live Demo
             <ArrowUpRight className="size-3.5 stroke-[1.25] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
           </a>
         )}
       </div>
-
-      {/* Modal portal */}
-      <AnimatePresence>
-        {showModal && (
-          <ArchModal
-            project={project}
-            onClose={() => setShowModal(false)}
-          />
-        )}
-      </AnimatePresence>
     </motion.div>
   );
 

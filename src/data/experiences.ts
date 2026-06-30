@@ -55,7 +55,7 @@ export const experiencesData: Experience[] = [
     summary: "Designed and built an AI-powered macronutrient tracking solution, utilizing computer vision meal scans with Flutter and FastAPI.",
     duration: "Jan 2026 - Present",
     description: "Designed and built an end-to-end nutrition tracking solution where users scan meals via camera to get instant AI-powered macronutrient breakdowns. The Flutter frontend delivers a fluid 60fps experience while the FastAPI backend handles image analysis and nutritional database queries with sub-100ms latency. Database migrations managed through Alembic.",
-    image: "/images/1-screen-macroshot.png",
+    image: "/images/logo-macroshot.png",
     tags: ["Flutter", "FastAPI", "MySQL", "Alembic", "AI Vision", "Git"],
     role: "MOBILE & BACKEND ENGINEER",
     metrics: [

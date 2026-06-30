@@ -75,21 +75,21 @@ export default function SectionPreview({ id, num, title, linkTo }: SectionPrevie
                     {project.subtitle}
                   </p>
 
-                  <p className="font-sans text-sm md:text-base leading-relaxed text-slate-400 max-w-3xl mb-6">
+                  <p className="font-sans text-sm md:text-base leading-relaxed text-slate-200 max-w-3xl mb-6">
                     {project.summary || project.description}
                   </p>
                 </div>
 
                 <div>
                   {/* Tech stack flat list */}
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-500 font-sans tracking-wide">
-                    <span className="text-[10px] font-mono tracking-[0.15em] text-slate-600 uppercase select-none">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-350 font-sans tracking-wide">
+                    <span className="text-[10px] font-mono tracking-[0.15em] text-slate-450 uppercase select-none">
                       Focus:
                     </span>
                     {project.tags.map((tag, tIdx) => (
                       <span key={tag} className="flex items-center gap-3">
-                        {tIdx > 0 && <span className="text-slate-800 select-none">·</span>}
-                        <span className="hover:text-white transition-colors duration-300">
+                        {tIdx > 0 && <span className="text-slate-600 select-none">·</span>}
+                        <span className="hover:text-white transition-colors duration-300 text-slate-300">
                           {tag}
                         </span>
                       </span>
@@ -100,7 +100,7 @@ export default function SectionPreview({ id, num, title, linkTo }: SectionPrevie
                   <div className="mt-6">
                     <Link
                       href={`${linkTo}#${project.id}`}
-                      className="group/link inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-slate-400 hover:text-primary transition-colors duration-300"
+                      className="group/link inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-slate-200 hover:text-primary transition-colors duration-300"
                     >
                       <span>Explore Details</span>
                       <ArrowUpRight className="size-3.5 stroke-[1.25] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform duration-300" />

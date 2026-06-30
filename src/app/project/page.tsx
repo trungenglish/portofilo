@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { PROJECTS_REGISTRY } from "@/data/projects";
+import { useRef, useState } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { PROJECTS_REGISTRY, Project } from "@/data/projects";
 import ProjectSection from "@/app/_components/project/ProjectSection";
+import ArchModal from "@/app/_components/project/ArchModal";
 
 function PageHero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +34,7 @@ function PageHero() {
         </h1>
 
         {/* Description in Work Sans */}
-        <p className="text-sm md:text-base text-slate-505 max-w-xl leading-relaxed font-sans">
+        <p className="text-sm md:text-base text-slate-500 max-w-xl leading-relaxed font-sans">
           An interactive index of core engineering work. Dive directly into architectural specifications, source stacks, and live deployments.
         </p>
       </motion.div>
@@ -42,6 +43,8 @@ function PageHero() {
 }
 
 export default function ProjectPage() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
   return (
     <div className="relative min-h-screen bg-[#0a0a0a] text-white overflow-x-hidden">
       {/* Editorial grid backdrop */}
@@ -68,6 +71,7 @@ export default function ProjectPage() {
               project={project}
               index={idx}
               reversed={idx % 2 !== 0}
+              onShowCaseStudy={setSelectedProject}
             />
           ))}
         </div>
@@ -75,6 +79,16 @@ export default function ProjectPage() {
         {/* Clear space for rails navigation spacing */}
         <div className="h-32" />
       </main>
+
+      {/* Modal rendered at root to avoid stacking context overlaps */}
+      <AnimatePresence>
+        {selectedProject && (
+          <ArchModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
