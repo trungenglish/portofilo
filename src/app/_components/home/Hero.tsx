@@ -89,7 +89,7 @@ export default function Hero() {
               Get in Touch
               <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
             </Link>
-            <a href="/cv.pdf" download className="inline-flex items-center gap-2 border border-white/10 bg-white/[0.03] backdrop-blur-xl text-white px-7 py-4 rounded-full font-medium hover:bg-white/[0.06] hover:border-primary/40 transition-all">
+            <a href="/NguyenHoangMinhTrung_Fullstack.pdf" download="NguyenHoangMinhTrung_Fullstack.pdf" className="inline-flex items-center gap-2 border border-white/10 bg-white/[0.03] backdrop-blur-xl text-white px-7 py-4 rounded-full font-medium hover:bg-white/[0.06] hover:border-primary/40 transition-all">
               Download CV
             </a>
 
