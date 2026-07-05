@@ -10,7 +10,7 @@ export default function LeftRail() {
   const links = [
     { Icon: GitHubLogoIcon, href: "https://github.com/trungenglish" },
     { Icon: LinkedInLogoIcon, href: "https://www.linkedin.com/in/nhmtrg" },
-    { Icon: FileText, href: "/cv.pdf" },
+    { Icon: FileText, href: "https://docs.google.com/document/d/1LUR937Ao8oStKDJVc5sHC7za_j3M3scjFjtiiBEp6P8/edit?usp=sharing" },
   ];
 
   return (
