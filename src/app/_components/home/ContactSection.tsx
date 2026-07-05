@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import {
   User,
   Mail,
@@ -14,74 +13,34 @@ import {
   ArrowUpRight
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+import { useContactForm } from "@/hooks/useContactForm";
+import { useClipboard } from "@/hooks/useClipboard";
+import { useWorldClocks } from "@/hooks/useWorldClocks";
 
 export default function ContactSection() {
-  // Form State
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
   const maxChars = 500;
 
-  // Copy status state
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
+  // Custom Hooks
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    message,
+    setMessage,
+    status,
+    setStatus,
+    errorMessage,
+    handleReset,
+    handleSubmit,
+  } = useContactForm();
 
-  // Time States
-  const [mounted, setMounted] = useState(false);
-  const [myTime, setMyTime] = useState("");
-  const [yourTime, setYourTime] = useState("");
+  const { copiedType, copyToClipboard } = useClipboard();
+  const copiedEmail = copiedType === "email";
+  const copiedPhone = copiedType === "phone";
 
-  useEffect(() => {
-    setMounted(true);
-
-    const updateClocks = () => {
-      const now = new Date();
-
-      // My time (Vietnam Asia/Ho_Chi_Minh GMT+7)
-      const formattedMy = now.toLocaleTimeString("en-US", {
-        timeZone: "Asia/Ho_Chi_Minh",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      });
-      setMyTime(formattedMy);
-
-      // Your time (Browser local)
-      const formattedYour = now.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      });
-      setYourTime(formattedYour);
-    };
-
-    updateClocks();
-    const interval = setInterval(updateClocks, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleCopy = (text: string, type: "email" | "phone") => {
-    navigator.clipboard.writeText(text);
-    if (type === "email") {
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } else {
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2000);
-    }
-  };
-
-  const handleReset = () => {
-    setName("");
-    setEmail("");
-    setMessage("");
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Logic for sending message goes here
-    alert("Thank you for your message!");
-  };
+  const { mounted, myTime, yourTime } = useWorldClocks();
 
   return (
     <section id="contact" className="py-28 md:py-40 px-6 md:px-12 lg:px-16 max-w-7xl mx-auto border-t border-white/[0.06] select-text">
@@ -114,88 +73,156 @@ export default function ContactSection() {
             </span>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Name Input */}
-            <div className="space-y-2">
-              <label htmlFor="form-name" className="block text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
-                Name
-              </label>
-              <div className="relative">
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-neutral-500" />
-                <input
-                  type="text"
-                  id="form-name"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-3.5 rounded-xl transition-all outline-none"
-                  placeholder="Your name"
-                />
-              </div>
-            </div>
-
-            {/* Email Input */}
-            <div className="space-y-2">
-              <label htmlFor="form-email" className="block text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
-                Email
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-neutral-500" />
-                <input
-                  type="email"
-                  id="form-email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-3.5 rounded-xl transition-all outline-none"
-                  placeholder="you@example.com"
-                />
-              </div>
-            </div>
-
-            {/* Message Area */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
-                <label htmlFor="form-message">Message</label>
-                <span className="text-[9px] text-neutral-600 lowercase select-none">
-                  {message.length}/{maxChars}
-                </span>
-              </div>
-              <div className="relative">
-                <MessageSquare className="absolute left-4 top-[18px] size-4 text-neutral-500" />
-                <textarea
-                  id="form-message"
-                  required
-                  maxLength={maxChars}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  rows={5}
-                  className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-4 rounded-xl transition-all outline-none resize-none"
-                  placeholder="Tell me about your project..."
-                />
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex gap-4 pt-2">
-              <button
-                type="submit"
-                className="flex-1 group inline-flex items-center justify-center gap-3 bg-primary hover:opacity-95 text-white py-3.5 rounded-xl font-mono text-xs uppercase tracking-widest font-semibold transition-all cursor-pointer shadow-md hover:shadow-lg"
+          <AnimatePresence mode="wait">
+            {status === "success" ? (
+              <motion.div
+                key="success"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="py-12 px-4 text-center space-y-6 flex flex-col items-center justify-center min-h-[380px] relative z-10 font-sans"
               >
-                Send message
-                <Send className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleReset}
-                className="size-12 flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] text-white transition-all cursor-pointer"
-                title="Reset Form"
+                <div className="size-12 rounded-full border border-emerald-500/20 bg-emerald-500/[0.04] flex items-center justify-center">
+                  <Check className="size-5 text-emerald-400" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-serif text-2xl font-light text-white italic">Message sent.</h3>
+                  <p className="text-sm text-neutral-400 max-w-sm mx-auto leading-relaxed">
+                    Thank you for reaching out! Your message was sent successfully. I will get back to you within 24 hours.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="inline-flex items-center gap-2 border border-white/10 hover:border-white/20 bg-white/[0.02] hover:bg-white/[0.08] text-white py-2.5 px-6 rounded-xl font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer"
+                >
+                  Send another message
+                </button>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onSubmit={handleSubmit}
+                className="space-y-6"
               >
-                <RotateCcw className="size-4 text-neutral-400 hover:text-white transition-colors" />
-              </button>
-            </div>
-          </form>
+                {/* Name Input */}
+                <div className="space-y-2">
+                  <label htmlFor="form-name" className="block text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
+                    Name
+                  </label>
+                  <div className="relative">
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-neutral-500" />
+                    <input
+                      type="text"
+                      id="form-name"
+                      required
+                      disabled={status === "submitting"}
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-3.5 rounded-xl transition-all outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                      placeholder="Your name"
+                    />
+                  </div>
+                </div>
+
+                {/* Email Input */}
+                <div className="space-y-2">
+                  <label htmlFor="form-email" className="block text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
+                    Email
+                  </label>
+                  <div className="relative">
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-neutral-500" />
+                    <input
+                      type="email"
+                      id="form-email"
+                      required
+                      disabled={status === "submitting"}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-3.5 rounded-xl transition-all outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                      placeholder="you@example.com"
+                    />
+                  </div>
+                </div>
+
+                {/* Message Area */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
+                    <label htmlFor="form-message">Message</label>
+                    <span className="text-[9px] text-neutral-600 lowercase select-none">
+                      {message.length}/{maxChars}
+                    </span>
+                  </div>
+                  <div className="relative">
+                    <MessageSquare className="absolute left-4 top-[18px] size-4 text-neutral-500" />
+                    <textarea
+                      id="form-message"
+                      required
+                      maxLength={maxChars}
+                      disabled={status === "submitting"}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      rows={5}
+                      className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-4 rounded-xl transition-all outline-none resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+                      placeholder="Tell me about your project..."
+                    />
+                  </div>
+                </div>
+
+                {/* Error message */}
+                <AnimatePresence>
+                  {status === "error" && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="p-4 rounded-xl border border-rose-500/10 bg-rose-500/[0.02] text-rose-200 text-xs font-mono tracking-wide leading-relaxed flex items-start gap-3">
+                        <div className="size-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0 animate-pulse" />
+                        <div>
+                          <span className="text-white block font-semibold mb-1">Submission Failed</span>
+                          {errorMessage || "Something went wrong while sending your message. Please try again or email directly."}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Action Buttons */}
+                <div className="flex gap-4 pt-2">
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="flex-1 group inline-flex items-center justify-center gap-3 bg-primary hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed text-white py-3.5 rounded-xl font-mono text-xs uppercase tracking-widest font-semibold transition-all cursor-pointer shadow-md hover:shadow-lg"
+                  >
+                    {status === "submitting" ? "Sending..." : "Send message"}
+                    {status === "submitting" ? (
+                      <div className="size-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    ) : (
+                      <Send className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    disabled={status === "submitting"}
+                    className="size-12 flex-shrink-0 flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.08] text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+                    title="Reset Form"
+                  >
+                    <RotateCcw className="size-4 text-neutral-400 hover:text-white transition-colors" />
+                  </button>
+                </div>
+              </motion.form>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Right Column: Information Cards Stack */}
@@ -216,7 +243,7 @@ export default function ContactSection() {
               </a>
 
               <button
-                onClick={() => handleCopy("nhmt1407@gmail.com", "email")}
+                onClick={() => copyToClipboard("nhmt1407@gmail.com", "email")}
                 className="size-9 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.06] hover:border-white/10 flex items-center justify-center text-neutral-400 hover:text-white transition-all cursor-pointer"
                 title="Copy Email"
               >
@@ -273,7 +300,7 @@ export default function ContactSection() {
                 </div>
 
                 <button
-                  onClick={() => handleCopy("(+84)767249907", "phone")}
+                  onClick={() => copyToClipboard("(+84)767249907", "phone")}
                   className="size-7 rounded border border-white/5 bg-white/[0.01] hover:bg-white/[0.05] flex items-center justify-center text-neutral-400 hover:text-white transition-all cursor-pointer"
                   title="Copy Phone Number"
                 >
