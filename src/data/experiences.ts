@@ -47,6 +47,54 @@ export type Project = Experience;
 
 export const experiencesData: Experience[] = [
   {
+    id: "aabw_hackathon",
+    year: 2026,
+    title: "AABW - Agentic AI Build Week",
+    detailTitle: "Participant & Builder @ Agentic AI Build Week",
+    subtitle: "FIRST HACKATHON & AI DECISION SUPPORT SOLUTION",
+    summary: "Built ShopWise, an AI decision support solution for the Phong Vu challenge with Team IntentOS, reaching the final round.",
+    duration: "Jul 2026",
+    description: "- Joined Agentic AI Build Week (AABW) as part of Team IntentOS, marking my first ever hackathon experience.\n- Built ShopWise, an AI decision support solution for the Phong Vu challenge, designed to help customers understand their needs, compare products, and make informed purchasing decisions.\n- Reached Round 2 (the final round) of the competition, successfully presenting the project in English.\n- Learned valuable lessons in teamwork, rapid debugging, pitching, and stepping outside of my comfort zone.",
+    image: "/images/AGENTIC.JPG",
+    tags: ["GenAI", "Agentic AI", "Hackathon", "Pitching", "ShopWise"],
+    role: "HACKATHON PARTICIPANT",
+    metrics: [
+      { value: "Round 2", label: "Finalist" },
+      { value: "IntentOS", label: "Team" },
+      { value: "ShopWise", label: "Project" }
+    ],
+    theme: {
+      text: "text-emerald-400",
+      bg: "bg-emerald-950/20",
+      border: "border-emerald-500/30",
+      glow: "rgba(16, 185, 129, 0.35)",
+      tagBg: "bg-emerald-950/15",
+      tagText: "text-emerald-300",
+      tagBorder: "border-emerald-500/20",
+      accentGlow: "shadow-[0_0_20px_rgba(16, 185, 129, 0.25)]",
+      leftBorderGlow: "shadow-[0_0_10px_rgba(16, 185, 129, 0.8)]",
+      mainGlowBg: "bg-emerald-950/10"
+    },
+    type: "web",
+    architecture: [
+      {
+        label: "AI — Agentic Solution",
+        items: ["Decision Support", "Customer Needs Analysis", "Product Comparison"],
+        color: "from-emerald-500/20 to-emerald-500/5 border-emerald-500/25"
+      },
+      {
+        label: "Domain — E-Commerce",
+        items: ["Phong Vu Challenge", "Purchasing Confidence", "Team Collaboration"],
+        color: "from-amber-500/20 to-amber-500/5 border-amber-500/25"
+      },
+      {
+        label: "Soft Skills — Execution",
+        items: ["Rapid Prototyping", "English Pitching", "Debugging"],
+        color: "from-blue-500/20 to-blue-500/5 border-blue-500/25"
+      }
+    ]
+  },
+  {
     id: "macroshot",
     year: 2026,
     title: "Macroshot AI Nutrition Tracker",
