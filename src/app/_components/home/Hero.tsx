@@ -43,7 +43,7 @@ export default function Hero() {
   }, [currentText, isDeleting, currentWordIndex, typingSpeed]);
 
   return (
-    <section id="studio" className="relative pt-32 pb-32 px-6 lg:px-16 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
+    <section id="intro" className="relative pt-32 pb-32 px-6 lg:px-16 max-w-7xl mx-auto min-h-screen flex flex-col justify-center scroll-mt-20">
       <div className="grid lg:grid-cols-[1fr_420px] gap-16 items-end">
         <div className="order-2 lg:order-none">
           <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-white/10 bg-background/60 backdrop-blur-xl">
