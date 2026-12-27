@@ -49,7 +49,7 @@ export default function ContactSection() {
       <div className="mb-16">
         <div className="inline-flex items-center gap-3 mb-6 select-none">
           <div className="w-8 h-px bg-primary" />
-          <span className="text-[10px] md:text-[11px] font-mono tracking-[0.4em] text-primary uppercase">
+          <span className="text-[11px] md:text-xs font-mono tracking-[0.2em] text-primary uppercase">
             CHAPTER · 03 / CONTACT
           </span>
         </div>
@@ -61,10 +61,7 @@ export default function ContactSection() {
       <div className="grid lg:grid-cols-[1.3fr_1fr] gap-8 items-start">
 
         {/* Left Column: Send a Message Card */}
-        <div className="border border-white/10 rounded-2xl bg-[#0b0b0b] p-6 md:p-8 relative overflow-hidden">
-          {/* Decorative subtle dot gradient */}
-          <div className="absolute -top-24 -left-24 size-48 rounded-full bg-primary/10 blur-[80px] pointer-events-none" />
-
+        <div className="border border-white/10 rounded-2xl bg-[#121a19] p-6 md:p-8 relative overflow-hidden">
           {/* Card Title */}
           <div className="flex items-center gap-2.5 mb-8 select-none">
             <span className="size-2 rounded-full bg-primary shadow-[0_0_8px_var(--color-primary)]" />
@@ -124,7 +121,7 @@ export default function ContactSection() {
                       disabled={status === "submitting"}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-3.5 rounded-xl transition-all outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full bg-[#0b1110] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-3.5 rounded-xl transition-all outline-none disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="Your name"
                     />
                   </div>
@@ -144,7 +141,7 @@ export default function ContactSection() {
                       disabled={status === "submitting"}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-3.5 rounded-xl transition-all outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full bg-[#0b1110] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-3.5 rounded-xl transition-all outline-none disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="you@example.com"
                     />
                   </div>
@@ -168,7 +165,7 @@ export default function ContactSection() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       rows={5}
-                      className="w-full bg-[#070707] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-4 rounded-xl transition-all outline-none resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full bg-[#0b1110] border border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/20 text-sm text-white placeholder-neutral-600 pl-11 pr-4 py-4 rounded-xl transition-all outline-none resize-none disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder="Tell me about your project..."
                     />
                   </div>
@@ -229,7 +226,7 @@ export default function ContactSection() {
         <div className="space-y-6">
 
           {/* Card 1: DIRECT Contact */}
-          <div className="border border-white/10 rounded-2xl bg-[#0b0b0b] p-6 relative overflow-hidden group">
+          <div className="border border-white/10 rounded-2xl bg-[#121a19] p-6 relative overflow-hidden group">
             <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-[0.2em] mb-4 select-none">
               Direct
             </div>
@@ -257,7 +254,7 @@ export default function ContactSection() {
           </div>
 
           {/* Card 2: ELSEWHERE Links */}
-          <div className="border border-white/10 rounded-2xl bg-[#0b0b0b] p-6 relative overflow-hidden">
+          <div className="border border-white/10 rounded-2xl bg-[#121a19] p-6 relative overflow-hidden">
             <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-[0.2em] mb-4 select-none">
               Elsewhere
             </div>
@@ -311,7 +308,7 @@ export default function ContactSection() {
           </div>
 
           {/* Card 3: Working Hours & Client Clocks */}
-          <div className="border border-white/10 rounded-2xl bg-[#0b0b0b] p-6 relative overflow-hidden">
+          <div className="border border-white/10 rounded-2xl bg-[#121a19] p-6 relative overflow-hidden">
             <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-[0.2em] mb-4 select-none flex items-center gap-2">
               <Clock className="size-3.5 text-neutral-500" />
               Availability & Time

@@ -4,7 +4,7 @@ export default function BlogSection() {
   return (
     <section id="blogs" className="relative z-10 py-28 md:py-36 px-6 scroll-mt-20 flex items-center justify-center">
       <div className="max-w-xl w-full">
-        <div className="bg-[#0b1b24] border border-white/10 border-b-0 rounded-t-2xl p-4 flex justify-between items-center font-mono text-xs text-slate-400">
+        <div className="bg-[#121e1c] border border-white/10 border-b-0 rounded-t-2xl p-4 flex justify-between items-center font-mono text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <Terminal className="size-4 text-amber-500 animate-pulse" />
             <span className="font-bold text-white uppercase">System Service Monitor</span>
@@ -15,7 +15,7 @@ export default function BlogSection() {
           </span>
         </div>
 
-        <div className="bg-[#06141d]/60 backdrop-blur-xl border border-white/10 rounded-b-2xl p-6 md:p-8 flex flex-col items-center text-center shadow-2xl relative overflow-hidden">
+        <div className="bg-[#101918]/60 backdrop-blur-xl border border-white/10 rounded-b-2xl p-6 md:p-8 flex flex-col items-center text-center shadow-2xl relative overflow-hidden">
           <div className="size-16 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex items-center justify-center mb-6 text-amber-500 relative">
             <div className="absolute inset-0 rounded-2xl bg-amber-500/10 blur-md pointer-events-none" />
             <Construction className="size-8" />

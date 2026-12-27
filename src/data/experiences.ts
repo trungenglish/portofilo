@@ -64,33 +64,33 @@ export const experiencesData: Experience[] = [
       { value: "ShopWise", label: "Project" }
     ],
     theme: {
-      text: "text-emerald-400",
-      bg: "bg-emerald-950/20",
-      border: "border-emerald-500/30",
-      glow: "rgba(16, 185, 129, 0.35)",
-      tagBg: "bg-emerald-950/15",
-      tagText: "text-emerald-300",
-      tagBorder: "border-emerald-500/20",
-      accentGlow: "shadow-[0_0_20px_rgba(16, 185, 129, 0.25)]",
-      leftBorderGlow: "shadow-[0_0_10px_rgba(16, 185, 129, 0.8)]",
-      mainGlowBg: "bg-emerald-950/10"
+      text: "text-teal-200",
+      bg: "bg-teal-950/25",
+      border: "border-teal-400/25",
+      glow: "rgba(134, 183, 165, 0.16)",
+      tagBg: "bg-teal-950/25",
+      tagText: "text-teal-200",
+      tagBorder: "border-teal-400/20",
+      accentGlow: "shadow-[0_0_20px_rgba(134,183,165,0.12)]",
+      leftBorderGlow: "shadow-[0_0_10px_rgba(134,183,165,0.3)]",
+      mainGlowBg: "bg-teal-950/20"
     },
     type: "web",
     architecture: [
       {
         label: "AI — Agentic Solution",
         items: ["Decision Support", "Customer Needs Analysis", "Product Comparison"],
-        color: "from-emerald-500/20 to-emerald-500/5 border-emerald-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Domain — E-Commerce",
         items: ["Phong Vu Challenge", "Purchasing Confidence", "Team Collaboration"],
-        color: "from-amber-500/20 to-amber-500/5 border-amber-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Soft Skills — Execution",
         items: ["Rapid Prototyping", "English Pitching", "Debugging"],
-        color: "from-blue-500/20 to-blue-500/5 border-blue-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       }
     ]
   },
@@ -112,16 +112,16 @@ export const experiencesData: Experience[] = [
       { value: "Alembic", label: "Migrations" }
     ],
     theme: {
-      text: "text-cyan-400",
-      bg: "bg-cyan-950/20",
-      border: "border-cyan-500/30",
-      glow: "rgba(6, 182, 212, 0.35)",
-      tagBg: "bg-cyan-950/15",
-      tagText: "text-cyan-300",
-      tagBorder: "border-cyan-500/20",
-      accentGlow: "shadow-[0_0_20px_rgba(6, 182, 212, 0.25)]",
-      leftBorderGlow: "shadow-[0_0_10px_rgba(6, 182, 212, 0.8)]",
-      mainGlowBg: "bg-cyan-950/10"
+      text: "text-teal-200",
+      bg: "bg-teal-950/25",
+      border: "border-teal-400/25",
+      glow: "rgba(134, 183, 165, 0.16)",
+      tagBg: "bg-teal-950/25",
+      tagText: "text-teal-200",
+      tagBorder: "border-teal-400/20",
+      accentGlow: "shadow-[0_0_20px_rgba(134,183,165,0.12)]",
+      leftBorderGlow: "shadow-[0_0_10px_rgba(134,183,165,0.3)]",
+      mainGlowBg: "bg-teal-950/20"
     },
     type: "mobile",
     images: [
@@ -133,17 +133,17 @@ export const experiencesData: Experience[] = [
       {
         label: "Mobile — Flutter UI Layer",
         items: ["Material 3 Design", "BLoC State Management", "Camera & Image Pipeline"],
-        color: "from-sky-500/20 to-sky-500/5 border-sky-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "API — FastAPI Backend",
         items: ["AI Nutrition Analyzer", "Auth Middleware", "Rate Limiting"],
-        color: "from-emerald-500/20 to-emerald-500/5 border-emerald-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Data — MySQL + Alembic",
         items: ["Nutritional Schema", "Query Optimization", "Version-controlled Migrations"],
-        color: "from-amber-500/20 to-amber-500/5 border-amber-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       }
     ]
   },
@@ -165,33 +165,33 @@ export const experiencesData: Experience[] = [
       { value: "Axios", label: "API Client" }
     ],
     theme: {
-      text: "text-purple-400",
-      bg: "bg-purple-950/20",
-      border: "border-purple-500/30",
-      glow: "rgba(168, 85, 247, 0.35)",
-      tagBg: "bg-purple-950/15",
-      tagText: "text-purple-300",
-      tagBorder: "border-purple-500/20",
-      accentGlow: "shadow-[0_0_20px_rgba(168, 85, 247, 0.25)]",
-      leftBorderGlow: "shadow-[0_0_10px_rgba(168, 85, 247, 0.8)]",
-      mainGlowBg: "bg-purple-950/10"
+      text: "text-teal-200",
+      bg: "bg-teal-950/25",
+      border: "border-teal-400/25",
+      glow: "rgba(134, 183, 165, 0.16)",
+      tagBg: "bg-teal-950/25",
+      tagText: "text-teal-200",
+      tagBorder: "border-teal-400/20",
+      accentGlow: "shadow-[0_0_20px_rgba(134,183,165,0.12)]",
+      leftBorderGlow: "shadow-[0_0_10px_rgba(134,183,165,0.3)]",
+      mainGlowBg: "bg-teal-950/20"
     },
     type: "web",
     architecture: [
       {
         label: "Frontend — React.js & TypeScript",
         items: ["Type-safe Components", "Props Validation", "State Integration"],
-        color: "from-purple-500/20 to-purple-500/5 border-purple-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "State — Redux Toolkit",
         items: ["RTK Queries", "Auth State", "Global Slice Sync"],
-        color: "from-violet-500/20 to-violet-500/5 border-violet-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Performance — Lazy Loading",
         items: ["Code Splitting", "useMemo Hooks", "useCallback Hooks"],
-        color: "from-fuchsia-500/20 to-fuchsia-500/5 border-fuchsia-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       }
     ]
   },
@@ -213,33 +213,33 @@ export const experiencesData: Experience[] = [
       { value: "testify", label: "Integration" }
     ],
     theme: {
-      text: "text-cyan-400",
-      bg: "bg-cyan-950/20",
-      border: "border-cyan-500/30",
-      glow: "rgba(6, 182, 212, 0.35)",
-      tagBg: "bg-cyan-950/15",
-      tagText: "text-cyan-300",
-      tagBorder: "border-cyan-500/20",
-      accentGlow: "shadow-[0_0_20px_rgba(6, 182, 212, 0.25)]",
-      leftBorderGlow: "shadow-[0_0_10px_rgba(6, 182, 212, 0.8)]",
-      mainGlowBg: "bg-cyan-950/10"
+      text: "text-teal-200",
+      bg: "bg-teal-950/25",
+      border: "border-teal-400/25",
+      glow: "rgba(134, 183, 165, 0.16)",
+      tagBg: "bg-teal-950/25",
+      tagText: "text-teal-200",
+      tagBorder: "border-teal-400/20",
+      accentGlow: "shadow-[0_0_20px_rgba(134,183,165,0.12)]",
+      leftBorderGlow: "shadow-[0_0_10px_rgba(134,183,165,0.3)]",
+      mainGlowBg: "bg-teal-950/20"
     },
     type: "web",
     architecture: [
       {
         label: "Backend — Go & Gin",
         items: ["High-performance API Routing", "JSON Bindings", "Middleware Chain"],
-        color: "from-cyan-500/20 to-cyan-500/5 border-cyan-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Monitoring — Grafana Integration",
         items: ["Server Health", "Cluster Metrics Dashboard", "Alert Rules"],
-        color: "from-blue-500/20 to-blue-500/5 border-blue-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Testing — testify Package",
         items: ["Integration Suites", "Mocking Contracts", "Test Runners"],
-        color: "from-teal-500/20 to-teal-500/5 border-teal-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       }
     ]
   }

@@ -14,7 +14,7 @@ export default function RightRail() {
       <div className="w-0.5 h-24 bg-gradient-to-b from-transparent to-primary/60" />
       <a
         href="mailto:nhmt1407@gmail.com"
-        className="[writing-mode:vertical-rl] text-xl font-sans tracking-widest text-muted-foreground hover:text-primary hover:scale-105 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(15,82,186,0.6)]"
+        className="[writing-mode:vertical-rl] text-xl font-sans tracking-widest text-muted-foreground hover:text-primary hover:scale-105 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(134,183,165,0.22)]"
       >
         nhmt1407@gmail.com
       </a>

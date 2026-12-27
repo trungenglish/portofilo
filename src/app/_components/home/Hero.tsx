@@ -84,7 +84,7 @@ export default function Hero() {
                   window.history.pushState(null, "", "/#contact");
                 }
               }}
-              className="group relative inline-flex items-center gap-3 bg-primary text-primary-foreground px-7 py-4 rounded-full font-medium transition-all shadow-[0_0_30px_rgba(15,82,186,0.4)] hover:shadow-[0_0_60px_rgba(15,82,186,0.7)] hover:-translate-y-0.5"
+              className="group relative inline-flex items-center gap-3 bg-primary text-primary-foreground px-7 py-4 rounded-full font-medium transition-all shadow-[0_0_30px_rgba(134,183,165,0.18)] hover:shadow-[0_0_60px_rgba(134,183,165,0.26)] hover:-translate-y-0.5"
             >
               Get in Touch
               <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
@@ -98,7 +98,7 @@ export default function Hero() {
                 href="https://github.com/trungenglish"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center size-12 border border-white/10 bg-white/[0.03] backdrop-blur-xl text-muted-foreground hover:text-primary hover:border-primary/40 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(15,82,186,0.3)]"
+                className="inline-flex items-center justify-center size-12 border border-white/10 bg-white/[0.03] backdrop-blur-xl text-muted-foreground hover:text-primary hover:border-primary/40 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(134,183,165,0.12)]"
                 title="GitHub"
               >
                 <GitHubLogoIcon className="size-5" />
@@ -107,7 +107,7 @@ export default function Hero() {
                 href="https://www.linkedin.com/in/nhmtrg"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center size-12 border border-white/10 bg-white/[0.03] backdrop-blur-xl text-muted-foreground hover:text-primary hover:border-primary/40 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(15,82,186,0.3)]"
+                className="inline-flex items-center justify-center size-12 border border-white/10 bg-white/[0.03] backdrop-blur-xl text-muted-foreground hover:text-primary hover:border-primary/40 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-[0_0_15px_rgba(134,183,165,0.12)]"
                 title="LinkedIn"
               >
                 <LinkedInLogoIcon className="size-5" />
@@ -118,7 +118,6 @@ export default function Hero() {
 
         {/* KHU VỰC HIỂN THỊ ROBOT 3D HOẶC ẢNH CHÂN DUNG */}
         <div className="relative order-1 lg:order-none max-w-[280px] sm:max-w-[320px] lg:max-w-none mx-auto lg:mx-0 w-full mb-12 lg:mb-0">
-          <div className="absolute -inset-4 rounded-[2rem] bg-primary/20 blur-3xl" />
           <div className="relative aspect-[4/5] rounded-3xl overflow-hidden ring-1 ring-primary/30 bg-white/[0.02] backdrop-blur-xl flex items-center justify-center">
             <img src="/images/avatar1.jpg" alt="Trung Nguyen" className="w-full h-full object-cover" />
           </div>

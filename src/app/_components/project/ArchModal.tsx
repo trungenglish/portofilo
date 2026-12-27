@@ -70,7 +70,7 @@ export default function ArchModal({ project, onClose }: ArchModalProps) {
         exit={{ opacity: 0, scale: 0.97, y: 15 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-3xl bg-[#080808] border border-white/10 rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.8)] overflow-hidden font-sans select-text flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-3xl bg-[#0d1413] border border-white/10 rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.8)] overflow-hidden font-sans select-text flex flex-col max-h-[90vh]"
       >
         {/* Subtle decorative radial glow based on project theme */}
         <div 
@@ -84,7 +84,7 @@ export default function ArchModal({ project, onClose }: ArchModalProps) {
         <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:100%_8px] pointer-events-none opacity-45" />
 
         {/* Header */}
-        <div className="relative flex items-start justify-between px-6 py-6 md:px-8 md:py-8 border-b border-white/[0.08] bg-[#090909] z-10">
+        <div className="relative flex items-start justify-between px-6 py-6 md:px-8 md:py-8 border-b border-white/[0.08] bg-[#111918] z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full pr-10">
             <div className="md:col-span-2">
               <div className="text-xs font-mono text-neutral-400 uppercase tracking-[0.2em] mb-2">
@@ -135,7 +135,7 @@ export default function ArchModal({ project, onClose }: ArchModalProps) {
                 >
                   {/* Timeline Dot Indicator with theme colored glow */}
                   <div 
-                    className="absolute left-[43px] top-[16px] size-2.5 rounded-full border bg-[#080808] transition-all duration-300 hidden md:block"
+                    className="absolute left-[43px] top-[16px] size-2.5 rounded-full border bg-[#0d1413] transition-all duration-300 hidden md:block"
                     style={{
                       borderColor: project.theme.glow,
                       boxShadow: `0 0 8px ${project.theme.glow}`
@@ -159,7 +159,7 @@ export default function ArchModal({ project, onClose }: ArchModalProps) {
                       {layer.items.map((item) => (
                         <span
                           key={item}
-                          className="text-xs md:text-sm font-sans px-4 py-2 rounded-xl bg-[#0e0e0e] border border-white/[0.04] text-neutral-200 group-hover:text-white transition-colors"
+                          className="text-xs md:text-sm font-sans px-4 py-2 rounded-xl bg-[#141c1b] border border-white/[0.04] text-neutral-200 group-hover:text-white transition-colors"
                         >
                           {item}
                         </span>
@@ -184,7 +184,7 @@ export default function ArchModal({ project, onClose }: ArchModalProps) {
                 return (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-3 text-xs md:text-sm px-4.5 py-2.5 rounded-xl bg-[#0c0c0c] border border-white/[0.06] hover:border-white/[0.12] text-neutral-200 hover:text-white transition-all duration-300 hover:shadow-[0_4px_15px_rgba(255,255,255,0.03)] cursor-default"
+                    className="inline-flex items-center gap-3 text-xs md:text-sm px-4.5 py-2.5 rounded-xl bg-[#111918] border border-white/[0.06] hover:border-white/[0.12] text-neutral-200 hover:text-white transition-all duration-300 hover:shadow-[0_4px_15px_rgba(255,255,255,0.03)] cursor-default"
                   >
                     {Icon && <Icon className="size-4" style={{ color: mapped.color }} />}
                     <span className="font-medium">{tag}</span>
@@ -196,7 +196,7 @@ export default function ArchModal({ project, onClose }: ArchModalProps) {
         </div>
 
         {/* Footer info-bar */}
-        <div className="px-6 py-4 md:px-8 bg-[#090909] border-t border-white/[0.04] flex items-center justify-between text-[10px] font-mono text-neutral-500 uppercase tracking-widest select-none z-10">
+        <div className="px-6 py-4 md:px-8 bg-[#111918] border-t border-white/[0.04] flex items-center justify-between text-[10px] font-mono text-neutral-500 uppercase tracking-widest select-none z-10">
           <span>SPEC SHEET ID: {project.id.toUpperCase()}</span>
           <span>© {project.year} PORTFOLIO ENGINE</span>
         </div>

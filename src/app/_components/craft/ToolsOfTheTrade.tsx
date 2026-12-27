@@ -129,7 +129,7 @@ export default function ToolsOfTheTrade() {
                 {isActive && (
                   <motion.div
                     layoutId="activeTabPill"
-                    className="absolute inset-0 bg-primary rounded-xl -z-10 shadow-[0_0_15px_rgba(15,82,186,0.35)]"
+                    className="absolute inset-0 bg-primary rounded-xl -z-10 shadow-[0_0_15px_rgba(134,183,165,0.16)]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -147,7 +147,7 @@ export default function ToolsOfTheTrade() {
             placeholder="Search technology..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-950/40 border border-white/10 hover:border-primary/20 focus:border-primary/40 focus:ring-1 focus:ring-primary/40 rounded-xl text-xs font-mono text-white placeholder-slate-500 transition-all outline-none focus:shadow-[0_0_15px_rgba(15,82,186,0.15)]"
+            className="w-full pl-10 pr-4 py-2.5 bg-slate-950/40 border border-white/10 hover:border-primary/20 focus:border-primary/40 focus:ring-1 focus:ring-primary/40 rounded-xl text-xs font-mono text-white placeholder-slate-500 transition-all outline-none focus:shadow-[0_0_15px_rgba(134,183,165,0.08)]"
           />
         </div>
 
@@ -167,12 +167,12 @@ export default function ToolsOfTheTrade() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.3 }}
-              className="group p-7 rounded-[22px] border border-white/[0.03] bg-[#0c0d11] hover:border-primary/20 hover:shadow-[0_0_25px_rgba(15,82,186,0.05)] transition-all duration-300 flex flex-col justify-between"
+              className="group p-7 rounded-[22px] border border-white/[0.03] bg-[#131a19] hover:border-primary/20 hover:shadow-[0_0_25px_rgba(134,183,165,0.04)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Card Top: Icon & Exp */}
                 <div className="flex justify-between items-start">
-                  <div className="size-12 rounded-[14px] bg-[#050608] border border-white/[0.05] group-hover:border-primary/20 transition-colors duration-300 flex items-center justify-center relative shrink-0">
+                  <div className="size-12 rounded-[14px] bg-[#0b1110] border border-white/[0.05] group-hover:border-primary/20 transition-colors duration-300 flex items-center justify-center relative shrink-0">
                     <skill.icon className="size-6 transition-transform duration-300 group-hover:scale-110" style={{ color: skill.glowColor }} />
                   </div>
                   
@@ -197,7 +197,7 @@ export default function ToolsOfTheTrade() {
               <div className="mt-8 flex flex-col gap-2.5">
                 <div className="h-[2px] w-full bg-white/5 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-primary shadow-[0_0_8px_rgba(15,82,186,0.5)]"
+                    className="h-full bg-primary shadow-[0_0_8px_rgba(134,183,165,0.2)]"
                     initial={{ width: 0 }}
                     whileInView={{ width: `${skill.level}%` }}
                     viewport={{ once: true }}

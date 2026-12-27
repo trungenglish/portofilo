@@ -27,7 +27,7 @@ export default function ProjectSection({ project, index, reversed, onShowCaseStu
     >
       {/* Chapter/Metadata Footnote Annotation */}
       <div className="inline-flex items-center gap-2 mb-6">
-        <span className="text-[10px] font-mono text-slate-500 bg-white/[0.02] border border-white/[0.05] px-3 py-1.5 rounded tracking-[0.15em] select-none">
+        <span className="text-[11px] font-mono text-muted-foreground bg-white/[0.02] border border-white/[0.05] px-3 py-1.5 rounded tracking-[0.15em] select-none">
           [ 0{index + 1} // {project.role} ]
         </span>
       </div>
@@ -59,8 +59,8 @@ export default function ProjectSection({ project, index, reversed, onShowCaseStu
       )}
 
       {/* Flat Editorial Tech List */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 select-none text-xs text-slate-350 font-sans tracking-wide">
-        <span className="text-[10px] font-mono tracking-[0.15em] text-slate-450 uppercase">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 select-none text-xs text-slate-300 font-sans tracking-wide">
+        <span className="text-[11px] font-mono tracking-[0.12em] text-muted-foreground uppercase">
           Stack:
         </span>
         {project.tags.map((tag, tIdx) => {
@@ -127,13 +127,6 @@ export default function ProjectSection({ project, index, reversed, onShowCaseStu
       ref={sectionRef}
       className="min-h-[80vh] py-20 md:py-28 flex items-center border-b border-white/[0.04] last:border-b-0 relative overflow-hidden"
     >
-      {/* Dynamic ultra-subtle backing glow */}
-      <div
-        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 size-[600px] rounded-full blur-[200px] opacity-[0.03] transition-all duration-1000 ${
-          reversed ? "-right-80 bg-primary" : "-left-80 bg-white"
-        }`}
-      />
-
       <div
         className={`relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 flex flex-col ${
           reversed ? "lg:flex-row-reverse" : "lg:flex-row"

@@ -61,16 +61,16 @@ export const projectsData: Project[] = [
       { value: "Alembic", label: "Migrations" }
     ],
     theme: {
-      text: "text-cyan-400",
-      bg: "bg-cyan-950/20",
-      border: "border-cyan-500/30",
-      glow: "rgba(6, 182, 212, 0.35)",
-      tagBg: "bg-cyan-950/15",
-      tagText: "text-cyan-300",
-      tagBorder: "border-cyan-500/20",
-      accentGlow: "shadow-[0_0_20px_rgba(6,182,212,0.25)]",
-      leftBorderGlow: "shadow-[0_0_10px_rgba(6,182,212,0.8)]",
-      mainGlowBg: "bg-cyan-950/10"
+      text: "text-teal-200",
+      bg: "bg-teal-950/25",
+      border: "border-teal-400/25",
+      glow: "rgba(134, 183, 165, 0.16)",
+      tagBg: "bg-teal-950/25",
+      tagText: "text-teal-200",
+      tagBorder: "border-teal-400/20",
+      accentGlow: "shadow-[0_0_20px_rgba(134,183,165,0.12)]",
+      leftBorderGlow: "shadow-[0_0_10px_rgba(134,183,165,0.3)]",
+      mainGlowBg: "bg-teal-950/20"
     },
     type: "mobile",
     images: [
@@ -82,17 +82,17 @@ export const projectsData: Project[] = [
       {
         label: "Mobile — Flutter UI Layer",
         items: ["Material 3 Design", "BLoC State Management", "Camera & Image Pipeline"],
-        color: "from-sky-500/20 to-sky-500/5 border-sky-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "API — FastAPI Backend",
         items: ["AI Nutrition Analyzer", "Auth Middleware", "Rate Limiting"],
-        color: "from-emerald-500/20 to-emerald-500/5 border-emerald-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Data — MySQL + Alembic",
         items: ["Nutritional Schema", "Query Optimization", "Version-controlled Migrations"],
-        color: "from-amber-500/20 to-amber-500/5 border-amber-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       }
     ]
   },
@@ -114,16 +114,16 @@ export const projectsData: Project[] = [
       { value: "NestJS", label: "Repository Pattern" }
     ],
     theme: {
-      text: "text-rose-400",
-      bg: "bg-rose-950/20",
-      border: "border-rose-500/30",
-      glow: "rgba(244, 63, 94, 0.35)",
-      tagBg: "bg-rose-950/15",
-      tagText: "text-rose-300",
-      tagBorder: "border-rose-500/20",
-      accentGlow: "shadow-[0_0_20px_rgba(244,63,94,0.25)]",
-      leftBorderGlow: "shadow-[0_0_10px_rgba(244,63,94,0.8)]",
-      mainGlowBg: "bg-rose-950/10"
+      text: "text-teal-200",
+      bg: "bg-teal-950/25",
+      border: "border-teal-400/25",
+      glow: "rgba(134, 183, 165, 0.16)",
+      tagBg: "bg-teal-950/25",
+      tagText: "text-teal-200",
+      tagBorder: "border-teal-400/20",
+      accentGlow: "shadow-[0_0_20px_rgba(134,183,165,0.12)]",
+      leftBorderGlow: "shadow-[0_0_10px_rgba(134,183,165,0.3)]",
+      mainGlowBg: "bg-teal-950/20"
     },
     type: "web",
     embedUrl: "https://torung-phim.vercel.app",
@@ -131,17 +131,17 @@ export const projectsData: Project[] = [
       {
         label: "Frontend — Next.js App Router",
         items: ["React Server Components", "ISR / SSG Pages", "Image Optimization Pipeline"],
-        color: "from-blue-500/20 to-blue-500/5 border-blue-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "API — NestJS Controllers",
         items: ["Repository Pattern", "DTO Validation", "Guards & Interceptors"],
-        color: "from-rose-500/20 to-rose-500/5 border-rose-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Data — PostgreSQL + Prisma",
         items: ["Full-Text Search Index", "Relational Schema", "Migration Workflows"],
-        color: "from-violet-500/20 to-violet-500/5 border-violet-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       }
     ]
   },
@@ -163,16 +163,16 @@ export const projectsData: Project[] = [
       { value: "MongoDB", label: "Variant Schema" }
     ],
     theme: {
-      text: "text-blue-400",
-      bg: "bg-blue-950/20",
-      border: "border-blue-500/30",
-      glow: "rgba(59, 130, 246, 0.35)",
-      tagBg: "bg-blue-950/15",
-      tagText: "text-blue-300",
-      tagBorder: "border-blue-500/20",
-      accentGlow: "shadow-[0_0_20px_rgba(59,130,246,0.25)]",
-      leftBorderGlow: "shadow-[0_0_10px_rgba(59,130,246,0.8)]",
-      mainGlowBg: "bg-blue-950/10"
+      text: "text-teal-200",
+      bg: "bg-teal-950/25",
+      border: "border-teal-400/25",
+      glow: "rgba(134, 183, 165, 0.16)",
+      tagBg: "bg-teal-950/25",
+      tagText: "text-teal-200",
+      tagBorder: "border-teal-400/20",
+      accentGlow: "shadow-[0_0_20px_rgba(134,183,165,0.12)]",
+      leftBorderGlow: "shadow-[0_0_10px_rgba(134,183,165,0.3)]",
+      mainGlowBg: "bg-teal-950/20"
     },
     type: "web",
     embedUrl: "https://sgmacbookclient.vercel.app/homepage",
@@ -180,17 +180,17 @@ export const projectsData: Project[] = [
       {
         label: "Frontend — ReactJS & Ant Design",
         items: ["E-commerce UX", "Shopping Cart", "Variant Selection"],
-        color: "from-blue-500/20 to-blue-500/5 border-blue-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Backend — ExpressJS API",
         items: ["ZaloPay Integration", "Product Catalog", "Order Processing"],
-        color: "from-emerald-500/20 to-emerald-500/5 border-emerald-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       },
       {
         label: "Database — MongoDB Store",
         items: ["Variant Schema", "User Auth Store", "Order History"],
-        color: "from-violet-500/20 to-violet-500/5 border-violet-500/25"
+        color: "from-teal-400/10 to-teal-400/[0.02] border-teal-300/15"
       }
     ]
   }

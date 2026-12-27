@@ -17,9 +17,9 @@ export default function BrowserFrame({ url, name }: BrowserFrameProps) {
       {/* Ambient glow - subtle and organic, no harsh neon */}
       <div className="absolute -inset-6 bg-gradient-to-br from-white/3 via-transparent to-white/1 rounded-[28px] blur-2xl pointer-events-none" />
 
-      <div className="relative rounded-xl border border-white/[0.08] bg-[#0c0c0c] shadow-2xl overflow-hidden">
+      <div className="relative rounded-xl border border-white/[0.08] bg-[#111918] shadow-2xl overflow-hidden">
         {/* Chrome bar */}
-        <div className="flex items-center gap-3 px-4 py-2.5 bg-[#111111] border-b border-white/[0.06] select-none">
+        <div className="flex items-center gap-3 px-4 py-2.5 bg-[#17211f] border-b border-white/[0.06] select-none">
           <div className="flex items-center gap-1.5">
             <div className="size-2.5 rounded-full bg-white/[0.15]" />
             <div className="size-2.5 rounded-full bg-white/[0.15]" />
@@ -42,7 +42,7 @@ export default function BrowserFrame({ url, name }: BrowserFrameProps) {
         </div>
 
         {/* Viewport */}
-        <div className="relative w-full aspect-[16/10] bg-[#080808]">
+        <div className="relative w-full aspect-[16/10] bg-[#0d1413]">
           <iframe
             src={url}
             title={`${name} Live Preview`}
@@ -92,8 +92,8 @@ export function PhoneMockup() {
       <div className="absolute -inset-6 bg-white/2 rounded-[56px] blur-2xl pointer-events-none" />
 
       {/* Phone chassis */}
-      <div className="relative w-[280px] h-[580px] bg-gradient-to-b from-[#161616] to-[#0d0d0d] rounded-[40px] border border-white/[0.08] shadow-2xl p-[10px]">
-        <div className="w-full h-full rounded-[30px] bg-[#080808] border border-white/[0.04] overflow-hidden relative">
+      <div className="relative w-[280px] h-[580px] bg-gradient-to-b from-[#1b2523] to-[#111918] rounded-[40px] border border-white/[0.08] shadow-2xl p-[10px]">
+        <div className="w-full h-full rounded-[30px] bg-[#0d1413] border border-white/[0.04] overflow-hidden relative">
           {/* Status bar */}
           <div className="absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-6 pt-3.5 pb-2">
             <span className="text-[9px] font-mono text-white/30 font-medium">
@@ -119,7 +119,7 @@ export function PhoneMockup() {
           <div className="absolute top-2 left-1/2 -translate-x-1/2 z-20 w-[80px] h-[22px] bg-black rounded-full" />
 
           {/* App content placeholder */}
-          <div className="w-full h-full pt-14 flex flex-col justify-between bg-gradient-to-b from-[#0a0a0a] to-[#121212]">
+          <div className="w-full h-full pt-14 flex flex-col justify-between bg-gradient-to-b from-[#131b19] to-[#17211f]">
             {/* Header */}
             <div className="px-5 pt-3 pb-4 border-b border-white/[0.03]">
               <div className="text-[13px] font-medium text-white tracking-wide">
@@ -223,12 +223,12 @@ export function StackedScreenshots({ images }: { images: string[] }) {
               style={{ originX: 0.5, originY: 0.5 }}
             >
               {/* Card design with phone frame look */}
-              <div className="w-full h-full rounded-[24px] sm:rounded-[32px] bg-gradient-to-b from-[#161616] to-[#0a0a0a] border border-white/[0.08] p-[6px] sm:p-[8px] md:p-[10px] shadow-2xl transition-all duration-300 relative overflow-hidden">
+              <div className="w-full h-full rounded-[24px] sm:rounded-[32px] bg-gradient-to-b from-[#1b2523] to-[#131b19] border border-white/[0.08] p-[6px] sm:p-[8px] md:p-[10px] shadow-2xl transition-all duration-300 relative overflow-hidden">
                 {/* Status Bar notch / island look */}
                 <div className="absolute top-2 left-1/2 -translate-x-1/2 w-[35%] h-[12px] bg-black rounded-full z-20" />
 
                 {/* Screen container */}
-                <div className="w-full h-full rounded-[18px] sm:rounded-[24px] bg-[#080808] border border-white/[0.04] overflow-hidden relative">
+                <div className="w-full h-full rounded-[18px] sm:rounded-[24px] bg-[#0d1413] border border-white/[0.04] overflow-hidden relative">
                   <img
                     src={src}
                     alt={`Screen ${index + 1}`}

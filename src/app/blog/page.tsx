@@ -8,21 +8,11 @@ export default function BlogPage() {
   return (
     <div className="relative min-h-screen text-white overflow-x-hidden flex items-center justify-center">
       {/* Hiệu ứng Grid nền */}
-      <div
-        className="pointer-events-none fixed inset-0 opacity-[0.02]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
       {/* Các khối màu phát sáng (Glow) Sapphire mờ ảo */}
-      <div className="pointer-events-none fixed -top-40 -right-40 size-[600px] rounded-full bg-primary/10 blur-[140px]" />
-      <div className="pointer-events-none fixed -bottom-40 -left-40 size-[600px] rounded-full bg-primary/5 blur-[140px]" />
 
       <main className="relative z-10 max-w-xl w-full mx-6">
         {/* Terminal Header */}
-        <div className="bg-[#0b1b24] border border-white/10 border-b-0 rounded-t-2xl p-4 flex justify-between items-center font-mono text-xs text-slate-400">
+        <div className="bg-[#121e1c] border border-white/10 border-b-0 rounded-t-2xl p-4 flex justify-between items-center font-mono text-xs text-slate-400">
           <div className="flex items-center gap-2">
             <Terminal className="size-4 text-amber-500 animate-pulse" />
             <span className="font-bold text-white uppercase">System Service Monitor</span>
@@ -34,7 +24,7 @@ export default function BlogPage() {
         </div>
 
         {/* Terminal Body */}
-        <div className="bg-[#06141d]/60 backdrop-blur-xl border border-white/10 rounded-b-2xl p-6 md:p-8 flex flex-col items-center text-center shadow-2xl relative overflow-hidden">
+        <div className="bg-[#101918]/60 backdrop-blur-xl border border-white/10 rounded-b-2xl p-6 md:p-8 flex flex-col items-center text-center shadow-2xl relative overflow-hidden">
           {/* Centered Graphic */}
           <div className="size-16 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex items-center justify-center mb-6 text-amber-500 relative">
             <div className="absolute inset-0 rounded-2xl bg-amber-500/10 blur-md pointer-events-none" />

@@ -25,7 +25,7 @@ export default function LeftRail() {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-muted-foreground/60 hover:text-primary hover:scale-135 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(15,82,186,0.6)]"
+          className="text-muted-foreground/60 hover:text-primary hover:scale-135 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(134,183,165,0.22)]"
         >
           <Icon className="size-[22px]" />
         </a>

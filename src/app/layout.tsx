@@ -5,8 +5,8 @@ import Providers from "./providers";
 import FloatingNav from "@/components/global/FloatingNav";
 import LeftRail from "@/components/global/LeftRail";
 import RightRail from "@/components/global/RightRail";
-import FloatingLines from "../components/backgrounds/FloatingLines";
 import ScrollProgress from "@/components/global/ScrollProgress";
+import LiquidEther from "@/components/backgrounds/LiquidEther";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -53,20 +53,20 @@ export default function RootLayout({
       <body>
         <Providers>
           <ScrollProgress />
-          <FloatingLines
-            linesGradient={['#00112c', '#0f172a', '#050505']}
-            bendStrength={-2}
-            topWavePosition={{ x: 0, y: 0, rotate: 0 }}
-            middleWavePosition={{ x: 0, y: 0, rotate: 0 }}
-            bottomWavePosition={{ x: 0, y: 0, rotate: 0 }}
-            interactive={true}
-            parallax={true}
+          <LiquidEther
+            style={{ opacity: 0.82 }}
+            colors={["#31594d", "#77ad98", "#a2bfaa"]}
+            resolution={0.45}
+            autoSpeed={0.5}
+            autoIntensity={1.8}
+            mouseForce={12}
           />
-
-          <FloatingNav />
-          <LeftRail />
-          <RightRail />
-          {children}
+          <div className="relative z-10">
+            <FloatingNav />
+            <LeftRail />
+            <RightRail />
+            {children}
+          </div>
         </Providers>
       </body>
     </html>

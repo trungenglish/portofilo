@@ -19,14 +19,14 @@ function PageHero() {
       >
         <div className="flex items-center gap-3 mb-6 select-none">
           <div className="w-8 h-px bg-primary" />
-          <span className="text-[10px] md:text-[11px] font-mono tracking-[0.4em] text-primary uppercase">
+          <span className="text-[11px] md:text-xs font-mono tracking-[0.2em] text-primary uppercase">
             CHAPTER · 03 / project
           </span>
         </div>
         <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-light tracking-tightest leading-[0.9] mb-6 max-w-3xl">
           Selected <span className="italic text-primary">craft &amp; build.</span>
         </h2>
-        <p className="text-sm md:text-base text-slate-500 max-w-xl leading-relaxed font-sans">
+        <p className="text-sm md:text-base text-muted-foreground max-w-xl leading-relaxed font-sans">
           An interactive index of core engineering work. Dive directly into architectural specifications, source stacks, and live deployments.
         </p>
       </motion.div>

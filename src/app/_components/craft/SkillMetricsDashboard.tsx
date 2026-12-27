@@ -31,12 +31,12 @@ const skillsDataset: SkillData[] = [
     status: "PRODUCTION READY",
     load: 75,
     details: "RESTful APIs with Gin framework, Integration Tests using testify, and system health monitoring via Grafana.",
-    gradient: "from-cyan-500 to-blue-600",
-    themeColor: "text-cyan-400",
-    glowClass: "hover:shadow-[0_0_25px_rgba(6,182,212,0.15)]",
-    borderHoverClass: "hover:border-cyan-500/30",
-    badgeClass: "border-cyan-500/30 bg-cyan-950/20 text-cyan-400",
-    glowColor: "#00add8"
+    gradient: "from-teal-400 to-teal-200",
+    themeColor: "text-teal-300",
+    glowClass: "hover:shadow-[0_0_20px_rgba(134,183,165,0.08)]",
+    borderHoverClass: "hover:border-teal-400/25",
+    badgeClass: "border-teal-400/20 bg-teal-950/25 text-teal-200",
+    glowColor: "#86b7a5"
   },
   {
     tag: "REACT.CORE",
@@ -46,12 +46,12 @@ const skillsDataset: SkillData[] = [
     status: "ARCHITECTURE LEVEL",
     load: 85,
     details: "Type-safe UIs with TypeScript, Redux Toolkit state management, and performance tuning via Code Splitting.",
-    gradient: "from-purple-500 to-indigo-600",
-    themeColor: "text-purple-400",
-    glowClass: "hover:shadow-[0_0_25px_rgba(168,85,247,0.15)]",
-    borderHoverClass: "hover:border-purple-500/30",
-    badgeClass: "border-purple-500/30 bg-purple-950/20 text-purple-400",
-    glowColor: "#61dafb"
+    gradient: "from-teal-400 to-teal-200",
+    themeColor: "text-teal-300",
+    glowClass: "hover:shadow-[0_0_20px_rgba(134,183,165,0.08)]",
+    borderHoverClass: "hover:border-teal-400/25",
+    badgeClass: "border-teal-400/20 bg-teal-950/25 text-teal-200",
+    glowColor: "#86b7a5"
   },
   {
     tag: "FLUTTER.UI",
@@ -61,12 +61,12 @@ const skillsDataset: SkillData[] = [
     status: "PRODUCTION READY",
     load: 80,
     details: "Clean cross-platform UI, Repository Pattern & Service Layer architecture, shipped real-world apps to CH Play.",
-    gradient: "from-blue-500 to-cyan-500",
-    themeColor: "text-blue-400",
-    glowClass: "hover:shadow-[0_0_25px_rgba(59,130,246,0.15)]",
-    borderHoverClass: "hover:border-blue-500/30",
-    badgeClass: "border-blue-500/30 bg-blue-950/20 text-blue-400",
-    glowColor: "#02569b"
+    gradient: "from-teal-400 to-teal-200",
+    themeColor: "text-teal-300",
+    glowClass: "hover:shadow-[0_0_20px_rgba(134,183,165,0.08)]",
+    borderHoverClass: "hover:border-teal-400/25",
+    badgeClass: "border-teal-400/20 bg-teal-950/25 text-teal-200",
+    glowColor: "#86b7a5"
   },
   {
     tag: "FASTAPI.API",
@@ -76,12 +76,12 @@ const skillsDataset: SkillData[] = [
     status: "PRODUCTION READY",
     load: 70,
     details: "Decoupled backend business logic with MySQL, Alembic migrations, and Pydantic validation.",
-    gradient: "from-emerald-500 to-teal-600",
-    themeColor: "text-emerald-400",
-    glowClass: "hover:shadow-[0_0_25px_rgba(16,185,129,0.15)]",
-    borderHoverClass: "hover:border-emerald-500/30",
-    badgeClass: "border-emerald-500/30 bg-emerald-950/20 text-emerald-400",
-    glowColor: "#009688"
+    gradient: "from-teal-400 to-teal-200",
+    themeColor: "text-teal-300",
+    glowClass: "hover:shadow-[0_0_20px_rgba(134,183,165,0.08)]",
+    borderHoverClass: "hover:border-teal-400/25",
+    badgeClass: "border-teal-400/20 bg-teal-950/25 text-teal-200",
+    glowColor: "#86b7a5"
   }
 ];
 
@@ -99,7 +99,7 @@ export default function SkillMetricsDashboard() {
   return (
     <div className="w-full max-w-7xl mx-auto mt-8 font-sans">
       {/* Console Header Bar */}
-      <div className="bg-[#0b1b24] border border-white/10 border-b-0 rounded-t-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 font-mono text-[10px] md:text-xs text-slate-400 tracking-wider">
+      <div className="bg-[#121e1c] border border-white/10 border-b-0 rounded-t-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 font-mono text-[10px] md:text-xs text-slate-400 tracking-wider">
         <div className="flex items-center gap-2">
           <Terminal className="size-4 text-primary animate-pulse" />
           <span className="font-bold text-white uppercase">Telemetry Monitor // Core Stack</span>
@@ -110,7 +110,7 @@ export default function SkillMetricsDashboard() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
-            STATUS: <span className="text-emerald-400 font-semibold">ONLINE</span>
+            STATUS: <span className="text-teal-300 font-semibold">ONLINE</span>
           </span>
           <span>UPTIME: <span className="text-white font-semibold">100.0%</span></span>
           <span className="hidden md:inline">HOST: <span className="text-white font-semibold">TRUNG_SYSTEM</span></span>
@@ -123,7 +123,7 @@ export default function SkillMetricsDashboard() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-100px" }}
-        className="bg-[#06141d]/60 backdrop-blur-xl border border-white/10 rounded-b-2xl p-6 md:p-8 flex flex-col gap-6 shadow-2xl relative overflow-hidden"
+        className="bg-[#101918]/60 backdrop-blur-xl border border-white/10 rounded-b-2xl p-6 md:p-8 flex flex-col gap-6 shadow-2xl relative overflow-hidden"
       >
         {skillsDataset.map((skill, index) => (
           <SkillRow key={skill.tag} skill={skill} index={index} />
@@ -218,7 +218,7 @@ function SkillRow({ skill, index }: { skill: SkillData; index: number }) {
             <div 
               className="absolute inset-0 pointer-events-none"
               style={{
-                backgroundImage: "repeating-linear-gradient(90deg, transparent, transparent 6px, #06141d 6px, #06141d 8px)",
+                backgroundImage: "repeating-linear-gradient(90deg, transparent, transparent 6px, #101918 6px, #101918 8px)",
                 backgroundSize: "8px 100%"
               }}
             />

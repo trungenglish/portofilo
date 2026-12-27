@@ -17,10 +17,10 @@ We strictly avoid the "generic AI-generated look" (no predictable card boxes, no
     - Labels: `text-[11px]`, `font-semibold`, `tracking-[0.2em]`, `uppercase`.
     - Body: `text-base` to `text-lg`, `leading-relaxed` (~1.6).
 - **Color Palette (Intentional Contrasts):**
-  - Base Background: `#0a0a0a` (Deep Matte Black).
-  - Primary Accent: `#004953` (Deep Teal) for subtle highlights and micro-interactions.
-  - Secondary Depth: `#111111` (Onyx) for subtle container backgrounds.
-  - Borders/Lines: `rgba(255, 255, 255, 0.03)` to `0.05` (Ultra-subtle definition to avoid "boxiness").
+- Base Background: `#0b1111` (green-black ink).
+- Primary Accent: `#86b7a5` (muted sea-glass teal) for highlights and micro-interactions.
+- Secondary Depth: `#141d1c` for panels and surfaces.
+- Borders/Lines: `rgba(151, 178, 164, 0.15)` for quiet definition.
 - **Layout Philosophy:** "Unframed" and asymmetric layouts. Use dynamic whitespace (negative space) and fine-line annotations instead of enclosing everything in rigid card grids.
 
 ## 3. Project Directory Structure 

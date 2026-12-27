@@ -17,7 +17,7 @@ export default function SectionPreview({ id, num, title, linkTo }: SectionPrevie
       <div className="flex justify-center mb-12">
         <div className="inline-flex items-center gap-3">
           <div className="w-8 h-px bg-primary" />
-          <span className="text-[10px] md:text-[11px] font-mono tracking-[0.4em] text-primary uppercase">
+          <span className="text-[11px] md:text-xs font-mono tracking-[0.2em] text-primary uppercase">
             CHAPTER · {num} / {id}
           </span>
         </div>
@@ -54,10 +54,10 @@ export default function SectionPreview({ id, num, title, linkTo }: SectionPrevie
                     0{idx + 1}
                   </span>
                   <div className="mt-4 space-y-1">
-                    <span className="text-[10px] font-mono text-slate-500 tracking-[0.15em] block uppercase">
+                    <span className="text-[11px] font-mono text-muted-foreground tracking-[0.12em] block uppercase">
                       // {project.role}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-500 tracking-[0.15em] block">
+                    <span className="text-[11px] font-mono text-muted-foreground tracking-[0.12em] block">
                       EST. {project.year}
                     </span>
                   </div>
@@ -82,8 +82,8 @@ export default function SectionPreview({ id, num, title, linkTo }: SectionPrevie
 
                 <div>
                   {/* Tech stack flat list */}
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-350 font-sans tracking-wide">
-                    <span className="text-[10px] font-mono tracking-[0.15em] text-slate-450 uppercase select-none">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-300 font-sans tracking-wide">
+                    <span className="text-[11px] font-mono tracking-[0.12em] text-muted-foreground uppercase select-none">
                       Focus:
                     </span>
                     {project.tags.map((tag, tIdx) => (

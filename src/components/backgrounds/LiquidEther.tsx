@@ -1246,7 +1246,7 @@ export default function LiquidEther({
     return (
         <div
             ref={mountRef}
-            className={`fixed inset-0 -z-10 pointer-events-none w-screen h-screen overflow-hidden ${className || ''}`}
+            className={`fixed inset-0 z-0 pointer-events-none w-screen h-screen overflow-hidden ${className || ''}`}
             style={style}
         />
     );

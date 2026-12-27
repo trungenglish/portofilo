@@ -14,14 +14,9 @@ export default function StorySection() {
 
   return (
     <section id="story" className="py-32 px-6 lg:px-16 max-w-7xl mx-auto border-t border-white/10 text-center relative overflow-hidden">
-      {/* Decorative cybernetic glow */}
-      <div
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] blur-[150px] pointer-events-none rounded-full transition-all duration-700 ${selectedProject.theme.mainGlowBg}`}
-      />
-
       <div className="inline-flex items-center gap-3 mb-6 relative z-10">
         <div className={`w-8 h-px bg-current ${selectedProject.theme.text}`} />
-        <span className={`text-[10px] md:text-[11px] font-mono tracking-[0.4em] uppercase transition-colors duration-300 ${selectedProject.theme.text}`}>
+        <span className={`text-[11px] md:text-xs font-mono tracking-[0.2em] uppercase transition-colors duration-300 ${selectedProject.theme.text}`}>
           CHAPTER · 02 / Story
         </span>
       </div>
