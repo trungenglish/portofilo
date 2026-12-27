@@ -21,6 +21,11 @@ export default function FloatingNav() {
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
+    if (pathname.startsWith("/blog")) {
+      setActive("blogs");
+      return;
+    }
+
     if (pathname !== "/") {
       setActive("intro");
       return;
@@ -57,7 +62,10 @@ export default function FloatingNav() {
   }, [active]);
 
   const activeItem = navItems.find((item) => item.id === active) || navItems[0];
-  const target = (id: string) => pathname === "/" ? `#${id}` : `/#${id}`;
+  const target = (id: string) => {
+    if (id === "blogs") return "/blog";
+    return pathname === "/" ? `#${id}` : `/#${id}`;
+  };
 
   return (
     <nav aria-label="Main navigation" className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
